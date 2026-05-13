@@ -2,10 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Connect Four</title>
+    <title>Barbie - Connect Four</title>
+    <link rel="stylesheet" href="styling.css">
 </head>
 <body>
-    <!--TODO: Build the Markup for your Game. Don't forget to style it in a cascading stylesheet. -->
+
+<!--TODO: Build the Markup for your Game. Don't forget to style it in a cascading stylesheet. -->
+
+<!--DONE:
+    - Added title
+    - Added current player display
+    - Added board container
+    - Added game over message
+-->
+
+<h1 class="title">Barbie Connect Four</h1>
+
+<div id="currentPlayer">
+    Barbie's Turn
+</div>
+
+<div id="board"></div>
+
+<div id="message"></div>
+
+<script type="module" src="./js/model.connectfour.js"></script>
+<script type="module" src="./js/view.polished.js"></script>
+<script type="module" src="./js/controller.connectfour.js"></script>
 
 </body>
 </html>

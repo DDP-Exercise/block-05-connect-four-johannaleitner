@@ -1,5 +1,8 @@
 "use strict";
 
+import { modelObject, Barbie, Heart } from "./model.connectfour.js";
+import { view } from "./view.polished.js";
+
 /*******************************************************
  *     Connect Four - 100p
  *
@@ -40,8 +43,52 @@
  *     Bratlsoft - 2026-04-29
  *******************************************************/
 
-
 //TODO: Create your controller-object. When initiated, it should boot
 //      the view (or views, if you decide to make a console-view).
+let controllerObject = {
+    init() {
+        modelObject.init();
+        view.init();
+        view.updateActivePlayer("player1");
+        this.setupInput();
+        this.setupListeners();
+    },
 
 //TODO: Add EventListeners, to forward the user inputs to the model.
+    setupInput() {
+        let board = document.getElementById('board');
+
+        board.addEventListener("click", (event) => {
+            // Find the slot that was clicked
+            let clickedSlot = event.target.closest(".slot");
+            if (clickedSlot) {
+                let column = parseInt(clickedSlot.dataset.col);
+                modelObject.insertStone(column);
+            }
+        });
+    },
+    setupListeners() {
+        window.addEventListener("c4:stoneInserted", (e) => {
+            view.renderStone(e.detail.row, e.detail.col, e.detail.player.class);
+        });
+
+        window.addEventListener("c4:playerChanged", (e) => {
+            view.updateActivePlayer(e.detail.player.class);
+        });
+
+        window.addEventListener("c4:gameOver", (e) => {
+            if (e.detail.result === "win") {
+                const msg = `${e.detail.winner.name} Wins!`;
+                view.showEndScreen(msg);
+                view.highlightWinningStones(
+                    e.detail.winningStones
+                );
+            } else {
+                view.showEndScreen("Draw!");
+            }
+        });
+    }
+}
+
+// Start the game!
+controllerObject.init();
